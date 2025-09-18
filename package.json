@@ -1,0 +1,53 @@
+{
+  "name": "startupapp",
+  "version": "1.0.0",
+  "description": "Test app to check startup abilities on windows.",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "^38.1.2",
+    "electron-builder": "^26.0.12"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder -w nsis"
+  },
+  "build": {
+    "appId": "com.sahil.startupapp",
+    "productName": "StartupApp",
+    "asar": true,
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!**/*.map",
+      "!**/node_modules/.cache/**"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": false,
+      "runAfterFinish": true
+    }
+  },
+  "author": "Sahil Nihalani",
+  "license": "ISC",
+  "dependencies": {
+    "@expo/sudo-prompt": "^9.3.2",
+    "elevated": "^1.2.1"
+  }
+}
